@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Retrô</title>
+    <style>
+        body {
+            background-color: #000;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .retro-app {
+            background: #0a0f1e;
+            border: 4px solid #0ff;
+            box-shadow: 0 0 10px #0ff, inset 0 0 10px #0ff;
+            border-radius: 12px;
+            padding: 20px;
+            width: 400px;
+            text-align: center;
+            color: #0f0;
+            text-shadow: 0 0 3px #0f0;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-top: 0;
+            border-bottom: 2px dashed #0f0;
+            display: inline-block;
+            letter-spacing: 2px;
+        }
+
+        .screen {
+            background: #000;
+            border: 2px solid #0f0;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 18px;
+            min-height: 80px;
+            color: #0f0;
+            font-family: monospace;
+            text-align: left;
+            overflow-y: auto;
+        }
+
+        button {
+            background: #000;
+            border: 2px solid #0ff;
+            color: #0ff;
+            font-family: monospace;
+            font-size: 18px;
+            padding: 8px 16px;
+            margin: 5px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 0 3px #0ff;
+        }
+
+        button:hover {
+            background: #0ff;
+            color: #000;
+            box-shadow: 0 0 10px #0ff;
+            cursor: pointer;
+        }
+
+        input {
+            background: #111;
+            border: 1px solid #0f0;
+            color: #0f0;
+            font-family: monospace;
+            font-size: 16px;
+            padding: 6px;
+            width: 70%;
+            margin: 10px 0;
+        }
+
+        .footer {
+            font-size: 12px;
+            margin-top: 15px;
+            color: #888;
+            border-top: 1px dashed #0f0;
+            padding-top: 10px;
+        }
+
+        .blink {
+            animation: blink-animation 1s steps(2, start) infinite;
+        }
+
+        @keyframes blink-animation {
+            to {
+                visibility: hidden;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="retro-app">
+    <h1>> RETRO_APP.EXE</h1>
+    <div class="screen" id="outputScreen">
+        Bem-vindo(a) ao sistema V1.0<br>
+        Digite seu nome:
+    </div>
+    <input type="text" id="userInput" placeholder="NOME...">
+    <br>
+    <button id="actionBtn">ENVIAR</button>
+    <button id="clearBtn">LIMPAR</button>
+    <button id="infoBtn">INFO</button>
+    <div class="footer">
+        <span class="blink">_</span> MODO RETRÔ ATIVO
+    </div>
+</div>
+
+<script>
+    const output = document.getElementById('outputScreen');
+    const inputField = document.getElementById('userInput');
+    const actionBtn = document.getElementById('actionBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const infoBtn = document.getElementById('infoBtn');
+
+    function addLine(text) {
+        output.innerHTML += `<br>> ${text}`;
+        output.scrollTop = output.scrollHeight;
+    }
+
+    actionBtn.addEventListener('click', () => {
+        const value = inputField.value.trim();
+        if (value === "") {
+            addLine("Comando inválido. Digite algo.");
+        } else {
+            addLine(`Você digitou: ${value}`);
+            if (value.toLowerCase() === "help") {
+                addLine("Comandos: help, data, limpar, rickroll (brincadeira)");
+            } else if (value.toLowerCase() === "data") {
+                addLine(`Data/Hora: ${new Date().toLocaleString()}`);
+            } else if (value.toLowerCase() === "limpar") {
+                output.innerHTML = "Sistema limpo.<br>";
+            } else if (value.toLowerCase() === "rickroll") {
+                addLine("Never gonna give you up... 🎵");
+            } else {
+                addLine(`Comando "${value}" não reconhecido. Digite 'help' para ajuda.`);
+            }
+        }
+        inputField.value = "";
+        inputField.focus();
+    });
+
+    clearBtn.addEventListener('click', () => {
+        output.innerHTML = "Tela reiniciada.<br>";
+        addLine("Pronto para novo comando.");
+    });
+
+    infoBtn.addEventListener('click', () => {
+        addLine("Retro App - Estilo anos 80/90");
+        addLine("HTML + CSS + JS puro");
+        addLine("Use 'help' para comandos.");
+    });
+
+    inputField.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            actionBtn.click();
+        }
+    });
+</script>
+</body>
+</html>
